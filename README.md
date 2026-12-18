@@ -129,6 +129,20 @@ I run a small product family called **[Kworks](https://www.kwork.io.vn)**: tools
 
 <img src="assets/divider.svg" alt="" width="100%">
 
+## 📈 Contribution log
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img src="assets/contributions-light.svg" alt="Contribution heatmap for the last year, refreshed daily" width="100%"></picture>
+
+<p align="center">
+  <img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=huynhkhandev-cloud&theme=tokyonight&hide_border=true&background=0d1117&ring=ff6a1a&fire=ff6a1a&currStreakLabel=ff6a1a" alt="Contribution streak">
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=huynhkhandev-cloud&bg_color=0d1117&color=f8fafc&line=ff6a1a&point=ffb547&area=true&area_color=ff6a1a&hide_border=true" alt="Contribution activity graph" width="100%">
+</p>
+
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## 📊 GitHub stats
 
 <p align="center">

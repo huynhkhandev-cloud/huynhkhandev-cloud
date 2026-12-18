@@ -1,0 +1,35 @@
+name: Update contribution graph
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build heatmap
+        env:
+          GITHUB_LOGIN: huynhkhandev-cloud
+          # Optional: a personal access token (read:user) saved as the secret GH_PAT adds private contributions
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          # Optional GitLab source: set these under Settings > Secrets and variables > Actions
+          GITLAB_URL: ${{ vars.GITLAB_URL }}
+          GITLAB_USER: ${{ vars.GITLAB_USER }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: python3 build_contributions.py
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions-*.svg
+          git diff --cached --quiet || git commit -m "chore: refresh contribution graph"
+          git push

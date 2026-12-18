@@ -15,8 +15,6 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "assets"
 LUCIDE = pathlib.Path("/Users/hvckdtnh/Desktop/ktask/node_modules/lucide-react/dist/esm/icons")
 OUT.mkdir(exist_ok=True)
-for f in OUT.glob("*.svg"):
-    f.unlink()
 
 W = 1200
 TIGHT = 'letter-spacing="-2"'
@@ -419,35 +417,43 @@ def footer(theme):
     document("footer", theme, 290, "Let's build something solid", "".join(body))
 
 
-for th in THEMES:
-    banner(th); terminal(th); metrics(th); stack(th); experience(th); now(th); workflow(th); highlights(th); pipeline(th); footer(th)
-    card("card-ktask", th, "Ktask", "Project and delivery management for software teams", "LIVE", True,
-         "Multi-workspace backlog, boards, sprints, wiki, test management and KPI/OKR, with real-time updates, background jobs, and AI assists that only propose changes.",
-         ["NestJS", "React 19", "MongoDB", "Redis", "Socket.IO", "BullMQ"], "tasks.kwork.io.vn", "list-checks", "orange")
-    card("card-kauth", th, "KAuth", "Single sign-on and identity provider (K-SSO)", "LIVE", True,
-         "A self-hosted OpenID Connect provider with OAuth 2.1 and PKCE, passkeys, TOTP, organizations, billing, and a full audit trail.",
-         ["NestJS", "OIDC", "WebAuthn", "MongoDB", "React 19", "Docker"], "auth.kwork.io.vn", "shield-check", "blue")
-    card("card-kconnect", th, "KConnect", "Multi-tenant customer care platform", "IN DEVELOPMENT", False,
-         "Web chat, email, Facebook and Zalo in one ticket inbox, with SLA clocks, skill-based routing, automation rules and strict tenant isolation.",
-         ["NestJS", "Next.js 16", "MongoDB", "Redis", "Socket.IO", "Zalo OA"], "", "messages-square", "teal")
+def main():
+    for f in OUT.glob('*.svg'):
+        if not f.name.startswith('contributions'):
+            f.unlink()
+    for th in THEMES:
+        banner(th); terminal(th); metrics(th); stack(th); experience(th); now(th); workflow(th); highlights(th); pipeline(th); footer(th)
+        card("card-ktask", th, "Ktask", "Project and delivery management for software teams", "LIVE", True,
+             "Multi-workspace backlog, boards, sprints, wiki, test management and KPI/OKR, with real-time updates, background jobs, and AI assists that only propose changes.",
+             ["NestJS", "React 19", "MongoDB", "Redis", "Socket.IO", "BullMQ"], "tasks.kwork.io.vn", "list-checks", "orange")
+        card("card-kauth", th, "KAuth", "Single sign-on and identity provider (K-SSO)", "LIVE", True,
+             "A self-hosted OpenID Connect provider with OAuth 2.1 and PKCE, passkeys, TOTP, organizations, billing, and a full audit trail.",
+             ["NestJS", "OIDC", "WebAuthn", "MongoDB", "React 19", "Docker"], "auth.kwork.io.vn", "shield-check", "blue")
+        card("card-kconnect", th, "KConnect", "Multi-tenant customer care platform", "IN DEVELOPMENT", False,
+             "Web chat, email, Facebook and Zalo in one ticket inbox, with SLA clocks, skill-based routing, automation rules and strict tenant isolation.",
+             ["NestJS", "Next.js 16", "MongoDB", "Redis", "Socket.IO", "Zalo OA"], "", "messages-square", "teal")
 
-(OUT / "divider.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 20" width="100%" role="presentation" aria-hidden="true">
-<style>.dot {{ animation: run 9s {EASE} infinite alternate; }} @keyframes run {{ from {{ transform: translateX(0); }} to {{ transform: translateX(1100px); }} }} @media (prefers-reduced-motion: reduce) {{ .dot {{ animation: none; }} }}</style>
-<defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4b0b" stop-opacity="0"/><stop offset=".3" stop-color="#ff4b0b"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#2f7cf6" stop-opacity="0"/></linearGradient></defs>
-<rect x="0" y="9" width="1200" height="3" rx="1.5" fill="url(#d)" opacity=".8"/>
-<circle class="dot" cx="50" cy="10.5" r="5" fill="#ff6a1a"/></svg>
-''')
+    (OUT / "divider.svg").write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 20" width="100%" role="presentation" aria-hidden="true">
+    <style>.dot {{ animation: run 9s {EASE} infinite alternate; }} @keyframes run {{ from {{ transform: translateX(0); }} to {{ transform: translateX(1100px); }} }} @media (prefers-reduced-motion: reduce) {{ .dot {{ animation: none; }} }}</style>
+    <defs><linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4b0b" stop-opacity="0"/><stop offset=".3" stop-color="#ff4b0b"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#2f7cf6" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="9" width="1200" height="3" rx="1.5" fill="url(#d)" opacity=".8"/>
+    <circle class="dot" cx="50" cy="10.5" r="5" fill="#ff6a1a"/></svg>
+    ''')
 
-# ---- README: wrap themed images in <picture>
-THEMED = {p.name[:-10] for p in OUT.glob("*-light.svg")}
-readme = HERE / "README.md"
-src = readme.read_text()
-def pic(m):
-    name, rest = m.group(1), m.group(2)
-    if name not in THEMED:
-        return m.group(0)
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
-            f'<img src="assets/{name}-light.svg"{rest}></picture>')
-src = re.sub(r'<img src="assets/([a-z-]+)\.svg"([^>]*)>', pic, src)
-readme.write_text(src)
-print(sorted(p.name for p in OUT.iterdir()))
+    # ---- README: wrap themed images in <picture>
+    THEMED = {p.name[:-10] for p in OUT.glob("*-light.svg")}
+    readme = HERE / "README.md"
+    src = readme.read_text()
+    def pic(m):
+        name, rest = m.group(1), m.group(2)
+        if name not in THEMED:
+            return m.group(0)
+        return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+                f'<img src="assets/{name}-light.svg"{rest}></picture>')
+    src = re.sub(r'<img src="assets/([a-z-]+)\.svg"([^>]*)>', pic, src)
+    readme.write_text(src)
+    print(sorted(p.name for p in OUT.iterdir()))
+
+
+if __name__ == '__main__':
+    main()
